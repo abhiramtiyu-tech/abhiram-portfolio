@@ -1,14 +1,38 @@
 import type { Metadata } from "next";
+import {
+  Bricolage_Grotesque,
+  Geist,
+  Geist_Mono,
+  Instrument_Serif,
+} from "next/font/google";
 import "./globals.css";
 
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+});
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  variable: "--font-bricolage",
+});
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+});
+
+const description =
+  "Front-end tech lead, sketch artist and photographer in Bengaluru. 11 years engineering large-scale web applications, with an eye shaped by butterfly photography and portrait sketching.";
+
 export const metadata: Metadata = {
-  title: "Abhiram Tiyu — Senior Frontend Architect",
-  description:
-    "Portfolio of Abhiram Tiyu. 11+ years building large-scale frontend systems. React, Next.js, TypeScript. Butterfly photographer & portrait sketch artist.",
+  title: "Abhiram Tiyu — Observe. Wait. Refine.",
+  description,
   openGraph: {
-    title: "Abhiram Tiyu — Senior Frontend Architect",
-    description:
-      "11+ years building large-scale frontend systems. React, Next.js, TypeScript.",
+    title: "Abhiram Tiyu — Observe. Wait. Refine.",
+    description,
     type: "website",
   },
 };
@@ -19,20 +43,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@300;400;500&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="bg-cream-50 text-ink-900 antialiased">{children}</body>
+    <html
+      lang="en"
+      className={`${geist.variable} ${geistMono.variable} ${bricolage.variable} ${instrumentSerif.variable}`}
+    >
+      <body className="bg-canopy font-sans text-paper">{children}</body>
     </html>
   );
 }

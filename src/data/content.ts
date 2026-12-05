@@ -1,74 +1,129 @@
-export const projects = [
-  {
-    client: "Barclays",
-    num: "01",
-    title: "Banking portal frontend",
-    desc: "Fintech-grade React SPA with compliance-aware UI patterns, secure data handling, and high-stakes form workflows for banking operations.",
-    tags: ["React.js", "TypeScript", "GraphQL", "A11y"],
-    accent: "warm",
-    metrics: [],
-  },
-  {
-    client: "Tapestry (Coach)",
-    num: "02",
-    title: "Luxury ecommerce platform",
-    desc: "Headless AEM SPA integration for a global luxury retail brand. Frontend page templating, component authoring, and Core Web Vitals optimization at scale.",
-    tags: ["React 18", "AEM SPA SDK", "Next.js", "GraphQL"],
-    accent: "ocean",
-    metrics: [{ label: "Stack", value: "React + AEM SPA" }],
-  },
-  {
-    client: "True Value",
-    num: "03",
-    title: "Hardware retail digital platform",
-    desc: "Enterprise ecommerce frontend with inventory-aware UI, store locator, and product configuration workflows. AEM content integration with React SPA layer.",
-    tags: ["React.js", "AEM", "TypeScript", "Redux"],
-    accent: "violet",
-    metrics: [],
-  },
-  {
-    client: "Do It Best",
-    num: "04",
-    title: "B2B commerce experience",
-    desc: "B2B ecommerce frontend for a hardware cooperative. Complex pricing tiers, bulk ordering flows, and member-portal UI built on React with headless CMS.",
-    tags: ["React.js", "Next.js", "TypeScript", "REST API"],
-    accent: "mint",
-    metrics: [],
-  },
-];
-
-export const sideProject = {
-  title: "GitHub repo analytics dashboard",
-  desc: "Real-time repository insights with interactive D3 visualizations. Built as a hands-on deep dive into Next.js App Router, Zustand, and SWR patterns.",
-  tags: ["Next.js 14", "D3.js", "Zustand", "SWR", "ShadCN"],
-  stats: [
-    { label: "Components", value: "13" },
-    { label: "Pattern", value: "React + D3" },
-    { label: "State", value: "Zustand" },
-  ],
+export const links = {
+  email: "abhiramtiyu@gmail.com",
+  linkedin: "https://www.linkedin.com/in/abhiram-tiyu-b30b564b",
+  github: "https://github.com/abhiramtiyu-tech",
 };
 
-export const butterflyPhotos = [
-  { type: "Macro photography", label: "Common jezebel on lantana", wide: true, bg: "bg-gradient-to-br from-green-100 to-green-200" },
-  { type: "Photography", label: "Blue tiger at rest", wide: false, bg: "bg-gradient-to-br from-amber-100 to-amber-200" },
-  { type: "Photography", label: "Painted lady, wings open", wide: false, bg: "bg-gradient-to-br from-emerald-100 to-emerald-200" },
-  { type: "Macro", label: "Lime butterfly, detail", wide: false, bg: "bg-gradient-to-br from-stone-200 to-stone-300" },
-  { type: "Photography", label: "Crimson rose in flight", wide: false, bg: "bg-gradient-to-br from-green-100 to-green-200" },
-  { type: "Series", label: "Bengaluru butterfly garden — 12 species documented", wide: true, bg: "bg-gradient-to-br from-amber-100 to-amber-200" },
+export const stats = [
+  { value: "11+", label: "years in front-end" },
+  { value: "2M+", label: "users on shipped products" },
+  { value: "4", label: "Fortune 500 clients" },
+  { value: "2015", label: "first DSLR, Nandankanan", accent: true },
 ];
 
-export const portraitSketches = [
-  { type: "Graphite", label: "Study no. 1 — eyes", wide: false, bg: "bg-gradient-to-br from-stone-200 to-stone-300" },
-  { type: "Pencil sketch", label: "Old man at the chai stall — full portrait", wide: true, bg: "bg-gradient-to-br from-stone-300 to-stone-400" },
-  { type: "Graphite", label: "Profile study, female", wide: false, bg: "bg-gradient-to-br from-stone-200 to-stone-300" },
-  { type: "Pencil", label: "Hands series — three studies on paper", wide: true, bg: "bg-gradient-to-br from-stone-300 to-stone-400" },
-  { type: "Sketch", label: "Child laughing", wide: false, bg: "bg-gradient-to-br from-stone-200 to-stone-300" },
-  { type: "Graphite", label: "Self portrait", wide: false, bg: "bg-gradient-to-br from-stone-200 to-stone-300" },
+export type ClientWork = {
+  client: string;
+  title: string;
+  desc: string;
+  stack: string;
+};
+
+export const work: { n: string; org: string; clients: ClientWork[] }[] = [
+  {
+    n: "01",
+    org: "Publicis Sapient",
+    clients: [
+      {
+        client: "Tapestry",
+        title: "Luxury ecommerce platform",
+        desc: "Headless AEM SPA for a global luxury brand — templating, component authoring, Core Web Vitals at scale.",
+        stack: "React 18 · AEM SPA SDK · Next.js",
+      },
+      {
+        client: "True Value",
+        title: "Hardware retail platform",
+        desc: "Inventory-aware UI, store locator and product configuration on AEM with a React SPA layer.",
+        stack: "React · AEM · TypeScript · Redux",
+      },
+      {
+        client: "Do It Best",
+        title: "B2B commerce experience",
+        desc: "Pricing tiers, bulk ordering flows and member-portal UI with a headless CMS.",
+        stack: "React · Next.js · TypeScript",
+      },
+    ],
+  },
+  {
+    n: "02",
+    org: "Accenture",
+    clients: [
+      {
+        client: "Barclays",
+        title: "Banking portal frontend",
+        desc: "Fintech-grade React SPA with compliance-aware UI patterns, secure data handling and high-stakes form workflows.",
+        stack: "React · TypeScript · GraphQL · A11y",
+      },
+      {
+        client: "Intesa Sanpaolo",
+        title: "Banking web application",
+        desc: "Front-end for one of Europe’s largest banking groups.",
+        stack: "Angular · TypeScript",
+      },
+    ],
+  },
+  {
+    n: "03",
+    org: "TCS",
+    clients: [
+      {
+        client: "Tata Communications",
+        title: "Enterprise web front-end",
+        desc: "Responsive front-end development for Tata Communications.",
+        stack: "Angular · HTML · CSS",
+      },
+    ],
+  },
+  {
+    n: "04",
+    org: "NIC",
+    clients: [
+      {
+        client: "Govt. of Odisha",
+        title: "Government websites",
+        desc: "Where it began — designing and building public websites for the state, including the Odisha State Museum.",
+        stack: "HTML · CSS · Responsive",
+      },
+    ],
+  },
 ];
 
-export const experience = [
-  { year: "2021 —", role: "Senior Associate L1", company: "Publicis Sapient, Bengaluru", clients: "Barclays, Tapestry, True Value, Do It Best" },
-  { year: "2018 — 21", role: "Frontend Engineer", company: "Accenture" },
-  { year: "2015 — 18", role: "Software Engineer", company: "TCS" },
-  { year: "2013 — 15", role: "Developer", company: "NIC" },
+export const photos = [
+  { src: "/images/field/common-jezebel.jpg", name: "Common Jezebel", id: "FN/01" },
+  { src: "/images/field/striped-tiger.jpg", name: "Striped Tiger", id: "FN/02" },
+  { src: "/images/field/common-crow.jpg", name: "Common Crow", id: "FN/03" },
+  { src: "/images/field/swordtail.jpg", name: "Swordtail", id: "FN/04" },
+  { src: "/images/field/great-eggfly.jpg", name: "Great Eggfly", id: "FN/05" },
+  { src: "/images/field/bronzeback.jpg", name: "Bronzeback", id: "FN/06" },
+  { src: "/images/field/white-on-jatropha.jpg", name: "White on jatropha", id: "FN/07" },
+  { src: "/images/field/glassy-tiger.jpg", name: "Glassy Tiger", id: "FN/08" },
 ];
+
+export const sketches = Array.from({ length: 9 }, (_, i) => {
+  const n = String(i + 1).padStart(2, "0");
+  return { src: `/images/sketches/sb-${n}.jpg`, id: `SB/${n}` };
+});
+
+export const story = [
+  {
+    label: "Sketching",
+    since: "Class 3 →",
+    word: "Observe.",
+    text: "In Class 3, my uncle helped me draw a papaya, a bucket and a knife, and I discovered I could copy what I saw. Art ran in my family, including traditional wall painting in our village. Years later, a birthday sketch at Accenture got me learning seriously.",
+  },
+  {
+    label: "Photography",
+    since: "2015 →",
+    word: "Wait.",
+    text: "I bought my first DSLR and found my subject in the butterfly garden at Nandankanan. My brother Sushant taught me the camera. The butterflies taught me patience: don't chase; wait, then move in close.",
+  },
+  {
+    label: "Technology",
+    since: "E&TC → today",
+    word: "Refine.",
+    accent: true,
+    text: "I studied Electronics and Telecommunication, then fell for HTML. A template I built got me into a startup; then government sites on NIC projects, including the Odisha State Museum; then responsive design, Angular and React at scale.",
+  },
+];
+
+export const path = ["Publicis Sapient", "Accenture", "TCS", "NIC"];
+export const currentEmployer = "Previously —";

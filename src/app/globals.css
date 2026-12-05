@@ -1,47 +1,50 @@
 @import "tailwindcss";
 
+/* Font families come from next/font CSS variables set in layout.tsx */
+@theme inline {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-bricolage), var(--font-geist), sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+}
+
 @theme {
-  --font-display: "Syne", sans-serif;
-  --font-serif: "Source Serif 4", serif;
-  --font-mono: "IBM Plex Mono", monospace;
+  /* Canopy (dark) surfaces */
+  --color-canopy: #0e130f;
+  --color-moss: #161d17;
+  --color-line: #222a23;
+  --color-line-strong: #2a332b;
+  --color-line-faint: #1e251f;
+  --color-line-bold: #3a443b;
 
-  --color-cream-50: #faf8f5;
-  --color-cream-100: #f4f0ea;
-  --color-cream-200: #e8e4de;
-  --color-cream-300: #d4cec4;
-  --color-cream-400: #b8a890;
-  --color-cream-500: #8a857e;
-  --color-ink-900: #1a1816;
-  --color-ink-800: #2a2520;
-  --color-ink-700: #3a3530;
-  --color-ink-600: #5a5550;
-  --color-warm: #c9956b;
-  --color-warm-light: #e8b98a;
-  --color-warm-dark: #8a6a45;
-  --color-ocean: #7eb8d4;
-  --color-ocean-dark: #4a8aaa;
-  --color-violet: #b48ec9;
-  --color-violet-dark: #8a6aad;
-  --color-mint: #8bc99b;
-  --color-mint-dark: #5a9a6a;
-  --color-gold: #fbbf24;
+  /* Text on canopy */
+  --color-paper: #eee9df;
+  --color-lichen: #b5b9b3;
+  --color-stone: #8f978f;
 
-  --animate-fade-up: fadeUp 0.8s ease forwards;
-  --animate-breathe: breathe 2s ease infinite;
+  /* Paper (light) section */
+  --color-graphite: #1c1c1a;
+  --color-graphite-soft: #3a3a37;
+  --color-graphite-muted: #55534d;
+  --color-paper-shadow: #d9d3c6;
+
+  /* Accents */
+  --color-ember: #f05a28;
+  --color-ember-hover: #ff7a4d;
+  --color-ember-deep: #c2401a;
+  --color-pollen: #f2c230;
 }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes breathe {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 1; }
+/* Page-width container used by every section */
+@utility wrap {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 56px);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -50,30 +53,18 @@ body {
 }
 
 ::selection {
-  background: #c9956b;
-  color: #faf8f5;
+  background: var(--color-ember);
+  color: var(--color-canopy);
 }
 
-.grain-overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.25;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
-.project-card::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.project-card:hover::after {
-  transform: scaleX(1);
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }
